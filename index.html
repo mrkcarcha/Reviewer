@@ -4,347 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SS-1A | Academic Portfolio</title>
+<title>SS-1A | Minecraft Tech Portfolio</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-body {
-    min-height: 100vh;
-    color: #4b3628;
-    background: linear-gradient(-45deg, #ead8c5, #f5eee6, #d6bfa8, #f1e4d6);
-    background-size: 400% 400%;
-    animation: backgroundMove 15s ease infinite;
-}
-
-@keyframes backgroundMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-#loginPage, #dashboard {
-    position: relative;
-    min-height: 100vh;
-    overflow: hidden;
-}
-
-#loginPage::before,
-#loginPage::after,
-#dashboard::before,
-#dashboard::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.22);
-    pointer-events: none;
-    animation: floatCircle 12s ease-in-out infinite alternate;
-    z-index: 0;
-}
-
-#loginPage::before, #dashboard::before {
-    width: 250px;
-    height: 250px;
-    top: 8%;
-    left: -70px;
-}
-
-#loginPage::after, #dashboard::after {
-    width: 350px;
-    height: 350px;
-    bottom: -100px;
-    right: -100px;
-    animation-delay: 2s;
-}
-
-@keyframes floatCircle {
-    from { transform: translateY(0) rotate(0deg); }
-    to { transform: translateY(-45px) rotate(20deg); }
-}
-
-.login-box, header, .hero, section, footer {
-    position: relative;
-    z-index: 1;
-}
-
-/* LOGIN PAGE */
-#loginPage {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.login-box {
-    width: 100%;
-    max-width: 400px;
-    padding: 40px 30px;
-    text-align: center;
-    background: rgba(255,255,255,0.72);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.6);
-    border-radius: 20px;
-    box-shadow: 0 12px 35px rgba(75,54,40,0.15);
-    animation: fadeIn 1s ease;
-}
-
-.login-box h1 {
-    color: #704b35;
-    margin-bottom: 8px;
-}
-
-.login-box p {
-    color: #806653;
-    margin-bottom: 25px;
-}
-
-.login-box input {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #c9ad94;
-    border-radius: 8px;
-    outline: none;
-    background: #fffaf5;
-}
-
-.login-box input:focus {
-    border-color: #805b40;
-}
-
-.login-box button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 15px;
-    border: none;
-    border-radius: 8px;
-    background: #765238;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-box button:hover {
-    background: #4b3628;
-    transform: translateY(-2px);
-}
-
-#errorMessage {
-    color: #b33b32;
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-/* DASHBOARD */
-#dashboard {
-    display: none;
-}
-
-header {
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    background: rgba(91,62,43,0.92);
-    color: white;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-}
-
-header h2 {
-    letter-spacing: 1px;
-}
-
-header button {
-    padding: 9px 18px;
-    border: 1px solid white;
-    border-radius: 7px;
-    color: white;
-    background: transparent;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-header button:hover {
-    background: white;
-    color: #5b3e2b;
-}
-
-.hero {
-    text-align: center;
-    padding: 65px 20px;
-    background: rgba(233,218,200,0.72);
-}
-
-.hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    color: #5b3e2b;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #765b46;
-    line-height: 1.7;
-}
-
-.creator {
-    margin-top: 20px;
-    font-weight: 600;
-}
-
-/* SUBJECT SECTION */
-section {
-    padding: 55px 8%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.section-title h2 {
-    color: #5b3e2b;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.section-title p {
-    color: #806653;
-}
-
-.subject-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.subject-card {
-    padding: 28px 22px;
-    background: rgba(255,250,245,0.88);
-    border: 1px solid rgba(150,115,85,0.2);
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 5px 18px rgba(75,54,40,0.08);
-    transition: 0.35s;
-    animation: cardAppear 0.8s ease both;
-}
-
-.subject-card:nth-child(2) { animation-delay: .1s; }
-.subject-card:nth-child(3) { animation-delay: .2s; }
-.subject-card:nth-child(4) { animation-delay: .3s; }
-.subject-card:nth-child(5) { animation-delay: .4s; }
-.subject-card:nth-child(6) { animation-delay: .5s; }
-
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.subject-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 25px rgba(75,54,40,0.15);
-}
-
-.subject-icon {
-    font-size: 38px;
-    margin-bottom: 15px;
-}
-
-.subject-card h3 {
-    color: #68462f;
-    margin-bottom: 10px;
-}
-
-.subject-card p {
-    font-size: 14px;
-    color: #806653;
-    line-height: 1.6;
-    min-height: 45px;
-    margin-bottom: 20px;
-}
-
-.subject-card a {
-    display: inline-block;
-    padding: 10px 20px;
-    background: #765238;
-    color: white;
-    text-decoration: none;
-    border-radius: 7px;
-    transition: 0.3s;
-}
-
-.subject-card a:hover {
-    background: #4b3628;
-}
-
-/* ABOUT */
-.about {
-    padding: 45px 10%;
-    text-align: center;
-    background: rgba(233,218,200,0.72);
-}
-
-.about h2 {
-    color: #5b3e2b;
-    margin-bottom: 15px;
-}
-
-.about p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.8;
-    color: #765b46;
-}
-
-footer {
-    padding: 22px;
-    text-align: center;
-    background: #5b3e2b;
-    color: white;
-    font-size: 14px;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 600px) {
-    header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .hero {
-        padding: 45px 18px;
-    }
-
-    section {
-        padding: 40px 6%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-    }
-}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap');
+:root{--grass:#65a843;--stone:#252d36;--panel:#151c24;--cyan:#50e6d2;--gold:#f6d365}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#101820;color:#eaf3f4;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(#172e48 0 42%,#6aa4c7 42% 43%,#497d3d 43% 64%,#342b25 64%);background-size:100% 100%}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(90deg,#000 1px,transparent 1px),linear-gradient(#000 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+@keyframes floatBlock{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(3deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 10px #50e6d255}50%{box-shadow:0 0 28px #50e6d2aa}}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#loginPage,#dashboard{position:relative;min-height:100vh;overflow:hidden}
+#loginPage{display:flex;align-items:center;justify-content:center;padding:24px}
+.login-box{width:min(100%,470px);padding:34px;background:#151c24f2;border:4px solid #596675;box-shadow:10px 10px 0 #080d12;border-radius:4px;text-align:center;animation:reveal .6s ease}
+.login-box:before{content:"";display:block;width:72px;height:72px;margin:0 auto 24px;background:linear-gradient(135deg,#8bdb62 0 50%,#4b9e3b 50%);border:4px solid #c0e9a0;box-shadow:inset -12px -12px #27622c;animation:floatBlock 4s ease-in-out infinite}
+h1,h2,.pixel{font-family:"Press Start 2P",monospace;line-height:1.6}
+.login-box h1{font-size:clamp(18px,4vw,25px);color:var(--cyan);margin-bottom:12px}
+.login-box p{color:#b9c8d0;line-height:1.6;margin-bottom:22px}
+.login-box input{width:100%;padding:14px;margin:8px 0;background:#0b1117;border:2px solid #596675;border-radius:3px;color:white;font-size:16px;outline:none}
+.login-box input:focus{border-color:var(--cyan)}
+button,.subject-card a{font-weight:700;cursor:pointer;border:0;border-radius:3px;background:var(--grass);color:#101820;padding:13px 18px;text-decoration:none;display:inline-block;box-shadow:0 4px #2e6429;transition:.15s}
+.login-box button{width:100%;margin-top:14px}
+button:hover,.subject-card a:hover{filter:brightness(1.15);transform:translateY(-2px)}
+#errorMessage{color:#ff9a9a;margin-top:12px;font-size:14px;min-height:20px}
+#dashboard{display:none;background:#101820eF}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#151c24;border-bottom:4px solid var(--grass)}
+header h2{font-size:clamp(12px,2vw,18px);color:var(--cyan)}
+header button{background:#b64b4b;color:white;box-shadow:0 4px #702929}
+.hero{text-align:center;padding:64px 20px;background:#17232dcc;border-bottom:3px solid #40505e}
+.hero h1{font-size:clamp(17px,3.5vw,30px);color:var(--gold);margin-bottom:16px}
+.hero p{color:#c6d5df;line-height:1.8}
+.creator{margin-top:20px;font-weight:700;color:var(--cyan);line-height:1.8}
+section{padding:50px 8%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2,.about h2{font-size:clamp(14px,2.5vw,22px);color:var(--cyan);margin-bottom:12px}
+.section-title p{color:#c6d5df}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.subject-card{padding:25px 20px;background:#1b2631;border:2px solid #536575;box-shadow:5px 5px 0 #0b1117;text-align:center;animation:reveal .7s ease both;transition:.2s}
+.subject-card:hover{transform:translateY(-5px);border-color:var(--cyan);animation:glow 2s infinite}
+.subject-icon{font-size:36px;margin-bottom:14px}
+.subject-card h3{color:var(--gold);margin-bottom:12px}
+.subject-card p{color:#c6d5df;font-size:14px;line-height:1.7;min-height:48px;margin-bottom:20px}
+.about{text-align:center;padding:42px 10%;background:#17232dcc}
+.about p{max-width:800px;margin:auto;color:#c6d5df;line-height:1.8}
+#accessLog{margin:26px auto 0;max-width:900px;padding:20px;background:#151c24;border:2px solid #536575;color:#c6d5df}
+#accessLog h3{font-family:"Press Start 2P",monospace;font-size:12px;color:var(--cyan);margin-bottom:12px;line-height:1.7}
+#accessLog ul{padding-left:20px;line-height:1.8;overflow-wrap:anywhere}
+.log-note{font-size:12px;color:#aab9c4;margin-top:12px;line-height:1.6}
+footer{text-align:center;padding:22px;background:#151c24;border-top:3px solid var(--grass);color:#c6d5df;font-size:14px}
+@media(max-width:600px){header{justify-content:center;text-align:center}.hero{padding:42px 16px}section{padding:35px 6%}.login-box{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 
@@ -354,24 +65,25 @@ footer {
 <div id="loginPage">
     <div class="login-box">
         <h1>SS-1A</h1>
-        <p>Academic Portfolio Website</p>
+        <p>PIXEL WORLD // Academic Portfolio<br>Sign in with your Gmail address.</p>
 
         <form onsubmit="login(event)">
             <input
-                type="text"
+                type="email"
                 id="username"
-                placeholder="Enter Username"
+                placeholder="Gmail address (example@gmail.com)"
+                autocomplete="username"
                 required
             >
 
             <input
                 type="password"
                 id="password"
-                placeholder="Enter Password"
+                placeholder="Birth year (2000–2010)"
                 required
             >
 
-            <button type="submit">Login</button>
+            <button type="submit">ENTER WORLD</button>
         </form>
 
         <div id="errorMessage"></div>
@@ -382,14 +94,14 @@ footer {
 <div id="dashboard">
 
     <header>
-        <h2>SS-1A | Academic Portfolio</h2>
+        <h2>SS-1A | PIXEL TECH PORTFOLIO</h2>
         <button onclick="logout()">Logout</button>
     </header>
 
     <div class="hero">
-        <h1>Welcome to Our Academic Portfolio</h1>
+        <h1>WELCOME TO THE DIGITAL WORLD</h1>
         <p>
-            A collection of academic activities, learning materials,
+            A pixel-powered collection of academic activities, learning materials,
             projects, and accomplishments.
         </p>
 
@@ -452,6 +164,8 @@ footer {
         </div>
     </section>
 
+    <div id="accessLog"><h3>ACCESS ACTIVITY // LOCAL DEMO LOG</h3><ul id="logEntries"><li>No access recorded in this browser yet.</li></ul><p class="log-note">Demo only: entries are stored in this browser, not in a shared database. Anyone using this browser may be able to view or clear them. A secure server database and proper authentication are required for real monitoring.</p></div>
+
     <div class="about">
         <h2>About This Portfolio</h2>
         <p>
@@ -470,29 +184,45 @@ footer {
 </div>
 
 <script>
+const LOG_KEY = "ss1a_local_access_demo";
 function login(event) {
-    event.preventDefault();
-
-    const username = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
-    const errorMessage = document.getElementById("errorMessage");
-
-    if (username === "SS-1A" && password === "12345678") {
-        document.getElementById("loginPage").style.display = "none";
-        document.getElementById("dashboard").style.display = "block";
-        errorMessage.textContent = "";
-    } else {
-        errorMessage.textContent = "Incorrect username or password. Please try again.";
-    }
+  event.preventDefault();
+  const username = document.getElementById("username").value.trim().toLowerCase();
+  const password = document.getElementById("password").value.trim();
+  const errorMessage = document.getElementById("errorMessage");
+  const emailOkay = /^[^\s@]+@gmail\.com$/i.test(username);
+  const yearOkay = /^(200[0-9]|2010)$/.test(password);
+  if (!emailOkay || !yearOkay) {
+    errorMessage.textContent = "Enter a Gmail address and a year from 2000 to 2010.";
+    return;
+  }
+  const log = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+  log.unshift({email: username, time: new Date().toLocaleString()});
+  localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(0,50)));
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  errorMessage.textContent = "";
+  renderLog();
 }
-
+function renderLog() {
+  const list = document.getElementById("logEntries");
+  const log = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+  list.replaceChildren();
+  if (!log.length) {
+    const li = document.createElement("li"); li.textContent = "No access recorded in this browser yet."; list.appendChild(li); return;
+  }
+  log.forEach(entry => {
+    const li = document.createElement("li");
+    li.textContent = entry.email + " — " + entry.time;
+    list.appendChild(li);
+  });
+}
 function logout() {
-    document.getElementById("dashboard").style.display = "none";
-    document.getElementById("loginPage").style.display = "flex";
-
-    document.getElementById("username").value = "";
-    document.getElementById("password").value = "";
-    document.getElementById("errorMessage").textContent = "";
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("loginPage").style.display = "flex";
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+  document.getElementById("errorMessage").textContent = "";
 }
 </script>
 
